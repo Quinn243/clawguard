@@ -10,7 +10,7 @@ import queue
 import threading
 import tkinter as tk
 from tkinter import messagebox, ttk
-from typing import Optional
+from typing import List, Optional
 
 from PIL import Image, ImageDraw
 
@@ -70,7 +70,7 @@ class ClawGuardApp:
         self._on_threshold_change_callback: Optional[callable] = None
 
         self._event_queue: queue.Queue = queue.Queue()
-        self._log_entries: list[str] = []
+        self._log_entries: List[str] = []
 
         self._build_ui()
         self._root.protocol("WM_DELETE_WINDOW", self._on_close)
@@ -326,7 +326,7 @@ class ClawGuardApp:
         @returns True if the user approved, False if rejected
         """
         response_event = threading.Event()
-        response_container: list[bool] = []
+        response_container: List[bool] = []
         self._event_queue.put(
             ("approval", (command_info, result, response_event, response_container))
         )

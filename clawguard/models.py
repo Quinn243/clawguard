@@ -2,7 +2,7 @@
 
 from enum import IntEnum
 from dataclasses import dataclass, field
-from typing import Optional
+from typing import List, Optional
 
 
 class RiskLevel(IntEnum):
@@ -63,7 +63,7 @@ class CommandInfo:
 
     pid: int
     command: str
-    args: list[str] = field(default_factory=list)
+    args: List[str] = field(default_factory=list)
     parent_pid: Optional[int] = None
     parent_name: Optional[str] = None
     from_openclaw: bool = False

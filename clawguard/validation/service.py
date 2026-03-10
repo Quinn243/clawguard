@@ -7,7 +7,7 @@ New rules only need to subclass ValidationRule and register with the service.
 
 import logging
 from abc import ABC, abstractmethod
-from typing import Optional
+from typing import List, Optional
 
 from ..models import CommandInfo, RiskLevel, ValidationResult
 
@@ -49,10 +49,10 @@ class ValidationService:
     """
 
     def __init__(self) -> None:
-        self._rules: list[ValidationRule] = []
+        self._rules: List[ValidationRule] = []
 
     @property
-    def rules(self) -> list[ValidationRule]:
+    def rules(self) -> List[ValidationRule]:
         """@returns Shallow copy of the currently registered rules."""
         return list(self._rules)
 

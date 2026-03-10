@@ -20,7 +20,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/python-3.10%2B-blue?style=flat-square&logo=python&logoColor=white" alt="Python 3.10+" />
+  <img src="https://img.shields.io/badge/python-3.6%2B-blue?style=flat-square&logo=python&logoColor=white" alt="Python 3.6+" />
   <img src="https://img.shields.io/badge/platform-macOS%20%7C%20Linux-lightgrey?style=flat-square" alt="Platform" />
   <img src="https://img.shields.io/badge/license-MIT-green?style=flat-square" alt="License" />
   <img src="https://img.shields.io/github/stars/Quinn243/clawguard?style=flat-square" alt="Stars" />
@@ -95,7 +95,7 @@ AI coding assistants like OpenClaw can execute shell commands on your machine â€
 
 ### Prerequisites
 
-- Python 3.10+
+- Python 3.6+
 - macOS or Linux
 
 ### Installation
@@ -170,6 +170,8 @@ The Validation Service uses a **plugin architecture**. Adding a new rule takes t
 ```python
 # clawguard/validation/rules/my_rule.py
 
+from typing import Optional
+
 from clawguard.validation.service import ValidationRule
 from clawguard.models import CommandInfo, ValidationResult, RiskLevel
 
@@ -178,7 +180,7 @@ class DockerEscapeRule(ValidationRule):
     def name(self) -> str:
         return "docker_escape"
 
-    def evaluate(self, command_info: CommandInfo) -> ValidationResult | None:
+    def evaluate(self, command_info: CommandInfo) -> Optional[ValidationResult]:
         if "--privileged" in command_info.full_command:
             return ValidationResult(
                 risk_level=RiskLevel.CRITICAL,

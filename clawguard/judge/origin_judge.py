@@ -6,7 +6,7 @@ belongs to OpenClaw, thereby identifying AI-initiated commands.
 """
 
 import logging
-from typing import Optional
+from typing import List, Optional
 
 import psutil
 
@@ -29,7 +29,7 @@ class OriginJudge:
 
     def __init__(
         self,
-        identifiers: Optional[list[str]] = None,
+        identifiers: Optional[List[str]] = None,
         max_depth: int = 10,
     ) -> None:
         """

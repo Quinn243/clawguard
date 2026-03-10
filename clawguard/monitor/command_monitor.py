@@ -11,7 +11,7 @@ import os
 import signal
 import threading
 import time
-from typing import Callable, Optional
+from typing import Callable, Optional, Set
 
 import psutil
 
@@ -48,7 +48,7 @@ class CommandMonitor:
 
         self._running = False
         self._thread: Optional[threading.Thread] = None
-        self._seen_pids: set[int] = set()
+        self._seen_pids: Set[int] = set()
         self._approval_threshold = RiskLevel.HIGH
         self._lock = threading.Lock()
 
@@ -125,7 +125,7 @@ class CommandMonitor:
 
     def _scan_new_processes(self) -> None:
         """Scan the process table and handle any newly spawned processes."""
-        current_pids: set[int] = set()
+        current_pids: Set[int] = set()
 
         for proc in psutil.process_iter(["pid", "name", "cmdline", "ppid"]):
             try:
